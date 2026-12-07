@@ -1,4 +1,5 @@
 from pathlib import Path
+from config import YEARS
 
 import pandas as pd
 
@@ -27,7 +28,7 @@ def build_daily(year):
 if __name__ == "__main__":
     out = Path("data/processed")
     out.mkdir(parents=True, exist_ok=True)
-    for year in range(2018, 2026):
+    for year in YEARS:
         daily = build_daily(year)
         daily.to_csv(out / f"daily_{year}.csv", index_label="date")
         print(year, len(daily), "rows")

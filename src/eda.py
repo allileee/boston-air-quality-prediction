@@ -1,4 +1,5 @@
 import pandas as pd
+from config import YEARS
 
 df = pd.read_csv("data/processed/features.csv", parse_dates=["date"], index_col="date")
 bad_today = df["aqi"] > 50
@@ -20,7 +21,7 @@ cols = ["aqi", "pm25", "ozone", "no2", "co", "temperature_2m_max",
 print(df[cols + ["aqi_tomorrow"]].corr()["aqi_tomorrow"].drop("aqi_tomorrow").round(2))
 
 aqi_raw = pd.concat(
-    [pd.read_csv(f"data/raw/epa_aqi_{y}.csv") for y in range(2018, 2026)]
+    [pd.read_csv(f"data/raw/epa_aqi_{y}.csv") for y in YEARS]
 )
 print("\nDefining parameter share:")
 print(aqi_raw["Defining Parameter"].value_counts(normalize=True).round(3))

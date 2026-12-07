@@ -1,9 +1,10 @@
 from pathlib import Path
+from config import YEARS
 
 import pandas as pd
 
 
-def build_dataset(years=range(2018, 2026)):
+def build_dataset(years=YEARS):
     frames = [
         pd.read_csv(f"data/processed/daily_{y}.csv", parse_dates=["date"], index_col="date")
         for y in years

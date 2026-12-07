@@ -1,6 +1,7 @@
 import io
 import zipfile
 from pathlib import Path
+from config import YEARS
 
 import pandas as pd
 import requests
@@ -27,7 +28,7 @@ def download_aqi(year):
     print(year, len(boston), "rows")
 
 if __name__ == "__main__":
-    for year in range(2018, 2026):
+    for year in YEARS:
         try:
             download_aqi(year)
         except requests.HTTPError as e:

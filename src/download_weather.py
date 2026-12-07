@@ -1,4 +1,5 @@
 from pathlib import Path
+from config import YEARS
 
 import pandas as pd
 import requests
@@ -6,7 +7,7 @@ import requests
 RAW = Path("data/raw")
 RAW.mkdir(parents=True, exist_ok=True)
 
-def download_weather(start="2018-01-01", end="2025-12-31"):
+def download_weather(start=f"{START_YEAR}-01-01", end=f"{END_YEAR}-12-31"):
     params = {
         "latitude": 42.36,
         "longitude": -71.06,

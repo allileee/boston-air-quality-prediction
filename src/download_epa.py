@@ -1,6 +1,7 @@
 import io
 import zipfile
 from pathlib import Path
+from config import YEARS
 
 import pandas as pd
 import requests
@@ -26,13 +27,13 @@ def download_pollutants(year):
     for code in POLLUTANTS:
         path = RAW / f"epa_{code}_{year}.csv"
         if path.exists():
-            return
+            continue
         df = suffolk(fetch(f"daily_{code}_{year}"))
         df.to_csv(path, index=False)
         print(year, code, len(df), df["Site Num"].nunique(), "sites")
 
 if __name__ == "__main__":
-    for year in range(2018, 2026):
+    for year in YEARS:
         try:
             download_pollutants(year)
         except requests.HTTPError as e:

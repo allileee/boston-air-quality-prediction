@@ -182,6 +182,38 @@ fig.tight_layout()
 fig.savefig(FIGURES / "confusion_matrix.png", dpi=150)
 plt.close(fig)
 
+baseline_pred = (test["aqi"] > 50).astype(int)
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+for ax, (title, p) in zip(axes, [("Persistence baseline", baseline_pred),
+                                 (best_clf_name, pred)]):
+    ConfusionMatrixDisplay.from_predictions(
+        test["bad_tomorrow"], p,
+        display_labels=["Good", "Moderate or worse"],
+        ax=ax, colorbar=False,
+    )
+    ax.set_title(title)
+fig.suptitle("Test years (2024-2025): actual vs. predicted for tomorrow")
+fig.tight_layout()
+fig.savefig(FIGURES / "confusion_matrix_comparison.png", dpi=150)
+plt.close(fig)
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+for ax, (title, p) in zip(axes, [("Persistence baseline", baseline_pred),
+                                 (best_clf_name, pred)]):
+    ConfusionMatrixDisplay.from_predictions(
+        test["bad_tomorrow"], p,
+        display_labels=["Good", "Moderate or worse"],
+        normalize="true", values_format=".2f",
+        ax=ax, colorbar=False,
+    )
+    ax.set_title(title)
+fig.suptitle("Share of each actual outcome, test years (2024-2025)")
+fig.tight_layout()
+fig.savefig(FIGURES / "confusion_matrix_comparison_percent.png", dpi=150)
+plt.close(fig)
+
+
 best_reg, reg_cols = fitted_reg[best_reg_name]
 reg_pred = best_reg["model"].predict(test[reg_cols])
 fig, ax = plt.subplots(figsize=(5.5, 5))

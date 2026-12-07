@@ -22,6 +22,10 @@ def suffolk(df: pd.DataFrame) -> pd.DataFrame:
               & (df["County Code"].astype(int) == 25)]
 
 POLLUTANTS = [88101, 44201, 42602, 42101]
+#88101 = PM2.5
+#44201 = Ozone
+#42602 = Nitrogen Dioxide
+#42101 = Carbon Monoxide
 
 def download_pollutants(year):
     for code in POLLUTANTS:

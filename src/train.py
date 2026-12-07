@@ -23,7 +23,7 @@ from sklearn.preprocessing import StandardScaler
 from features import FEATURES, split_by_year
 
 RESULTS = Path("results")
-FIGURES = Path("figures")
+FIGURES = Path("figures/results")
 RESULTS.mkdir(exist_ok=True)
 FIGURES.mkdir(exist_ok=True)
 
@@ -249,4 +249,4 @@ plt.close(fig)
 print("\nTop features:")
 print(importance.head(10).round(4).to_string())
 print("\nSaved: results/classification.csv, results/regression.csv, results/feature_importance.csv")
-print("Saved figures: confusion_matrix.png, predicted_vs_actual.png, feature_importance.png")
+print("Saved figures: confusion_matrix.png, confusion_matrix_comparison.png, confusion_matrix_comparison_percent.png, predicted_vs_actual.png, feature_importance.png")

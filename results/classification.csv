@@ -1,0 +1,9 @@
+model,split,threshold,accuracy,precision,recall,f1,roc_auc
+Gradient boosting,val,0.35,0.708,0.589,0.664,0.624,0.753
+Gradient boosting (no weather),val,0.35,0.697,0.564,0.736,0.639,0.757
+Logistic regression,val,0.3,0.708,0.575,0.768,0.658,0.779
+Persistence baseline,val,,0.72,0.616,0.616,0.616,
+Gradient boosting,test,0.35,0.794,0.525,0.741,0.614,0.838
+Gradient boosting (no weather),test,0.35,0.773,0.491,0.703,0.578,0.792
+Logistic regression,test,0.3,0.767,0.483,0.722,0.579,0.838
+Persistence baseline,test,,0.808,0.566,0.57,0.568,

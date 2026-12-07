@@ -1,0 +1,9 @@
+model,split,mae,rmse
+Gradient boosting,val,9.36,11.96
+Gradient boosting (no weather),val,9.89,12.43
+Persistence baseline,val,10.42,13.89
+Ridge regression,val,9.45,12.04
+Gradient boosting,test,8.55,10.78
+Gradient boosting (no weather),test,8.86,11.09
+Persistence baseline,test,8.66,11.64
+Ridge regression,test,8.14,10.34

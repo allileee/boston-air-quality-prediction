@@ -25,3 +25,6 @@ aqi_raw = pd.concat(
 )
 print("\nDefining parameter share:")
 print(aqi_raw["Defining Parameter"].value_counts(normalize=True).round(3))
+
+print("\nDefining parameter counts:")
+print(aqi_raw["Defining Parameter"].value_counts())

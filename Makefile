@@ -42,5 +42,9 @@ baseline:
 train:
 	$(VENV_PY) src/train.py
 
+# Run the tests.
+test:
+	$(VENV_PY) -m pytest
+
 # Run the whole pipeline in order.
 all: data features plots baseline train

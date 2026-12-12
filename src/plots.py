@@ -49,7 +49,6 @@ aqi_raw = pd.concat(
     [pd.read_csv(f"data/raw/epa_aqi_{y}.csv") for y in YEARS]
 )
 counts = aqi_raw["Defining Parameter"].value_counts()
-counts = counts.drop("PM10", errors="ignore")
 
 fig, ax = plt.subplots(figsize=(7, 4))
 counts.plot.bar(ax=ax)

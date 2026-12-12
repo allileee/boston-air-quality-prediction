@@ -173,15 +173,6 @@ best_clf, clf_cols = fitted_clf[best_clf_name]
 proba = best_clf["model"].predict_proba(test[clf_cols])[:, 1]
 pred = (proba >= best_clf["threshold"]).astype(int)
 
-fig, ax = plt.subplots(figsize=(5, 4.5))
-ConfusionMatrixDisplay.from_predictions(
-    test["bad_tomorrow"], pred, display_labels=["Good", "Moderate or worse"], ax=ax
-)
-ax.set_title(f"{best_clf_name}: test years (2024-2025)")
-fig.tight_layout()
-fig.savefig(FIGURES / "confusion_matrix.png", dpi=150)
-plt.close(fig)
-
 baseline_pred = (test["aqi"] > 50).astype(int)
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
@@ -208,7 +199,7 @@ for ax, (title, p) in zip(axes, [("Persistence baseline", baseline_pred),
         ax=ax, colorbar=False,
     )
     ax.set_title(title)
-fig.suptitle("Share of each actual outcome, test years (2024-2025)")
+fig.suptitle("Test years (2024-2025): Share of each actual outcome")
 fig.tight_layout()
 fig.savefig(FIGURES / "confusion_matrix_comparison_percent.png", dpi=150)
 plt.close(fig)
@@ -249,4 +240,4 @@ plt.close(fig)
 print("\nTop features:")
 print(importance.head(10).round(4).to_string())
 print("\nSaved: results/classification.csv, results/regression.csv, results/feature_importance.csv")
-print("Saved figures: confusion_matrix.png, confusion_matrix_comparison.png, confusion_matrix_comparison_percent.png, predicted_vs_actual.png, feature_importance.png")
+print("Saved figures: confusion_matrix_comparison.png, confusion_matrix_comparison_percent.png, predicted_vs_actual.png, feature_importance.png")

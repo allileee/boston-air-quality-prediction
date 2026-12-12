@@ -30,17 +30,17 @@ data:
 features:
 	$(VENV_PY) src/features.py
 
-# Score the persistence baseline.
-baseline:
-	$(VENV_PY) src/baseline.py
-
 # Make the exploratory figures.
 plots:
 	$(VENV_PY) src/plots.py
+
+# Score the persistence baseline.
+baseline:
+	$(VENV_PY) src/baseline.py
 
 # Train and evaluate the models.
 train:
 	$(VENV_PY) src/train.py
 
 # Run the whole pipeline in order.
-all: data features baseline plots train
+all: data features plots baseline train

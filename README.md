@@ -127,7 +127,7 @@ All steps are in `src/` and run in this order:
 
 ## Visualizations
 
-Exploratory figures (`figures/data/`):
+## Exploratory figures (`figures/data/`):
 
 | Figure | What it shows |
 |---|---|
@@ -144,7 +144,7 @@ Exploratory figures (`figures/data/`):
 - **Number of moderate/worse days has decreased over the years**
 
 
-Result figures (`figures/results/`):
+## Result figures (`figures/results/`):
 
 | Figure | What it shows |
 |---|---|

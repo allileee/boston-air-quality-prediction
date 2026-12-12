@@ -138,6 +138,7 @@ Exploratory figures (`figures/data/`):
 | ![Correlations](figures/data/correlation_heatmap.png) | Correlations between pollutants, weather, and AQI |
 | ![Missing days by year](figures/data/missing_by_year.png) | Number of missing pollutant readings in each year|
 
+**Notes:**
 - **More bad days in winter and summer.** This may be because increased demand for heating in homes and cars during the winter increases fossil fuel usage. In the summer, there is more ground-level ozone and pollutants from wildfire smoke.
 - **PM2.5 is most defining parameter.** It also the variable with the greatest correlation to AQI.
 - **Number of moderate/worse days has decreased over the years**
@@ -147,11 +148,12 @@ Result figures (`figures/results/`):
 
 | Figure | What it shows |
 |---|---|
-| ![Confusion matrices (day count)](figures/results/confusion_matrix_comparison.png) | Persistence vs. logistic regression on the test years |
-| ![Confusion matrices (percentage)](figures/results/confusion_matrix_comparison_percent.png) | Persistence vs. logistic regression on the test years |
+| ![Confusion matrices (day count)](figures/results/confusion_matrix_comparison.png) | Persistence vs. logistic regression on the test years by day count|
+| ![Confusion matrices (percentage)](figures/results/confusion_matrix_comparison_percent.png) | Persistence vs. logistic regression on the test years with percentages|
 | ![Predicted vs actual](figures/results/predicted_vs_actual.png) | Predicted vs. actual AQI for the regression model |
-| ![Feature importance](figures/results/feature_importance.png) | Features the classifier relies on most |
+| ![Feature importance](figures/results/feature_importance.png) | Features that the classifier relies on most |
 
+**Notes:**
 - **AQI and day of the year** are the most important features for prediction.
 - **Logistic regression compared to baseline:** The logistic regression model decreases the number of false positives, but increases the number of false negatives while also catching more true negatives than the persistance baseline.
 

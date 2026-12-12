@@ -126,7 +126,6 @@ All steps are in `src/` and run in this order:
 **Train / validation / test split (by time, not at random):** train on 2018-2022, tune on 2023, and report final results on 2024-2025. A random split would leak information from neighboring days, which are nearly identical. The test set contains 713 days, of which 158 (about 22%) were Moderate or worse.
 
 ## Visualizations
-
 ## Exploratory figures (`figures/data/`):
 
 | Figure | What it shows |
@@ -142,8 +141,6 @@ All steps are in `src/` and run in this order:
 - **More bad days in winter and summer.** This may be because increased demand for heating in homes and cars during the winter increases fossil fuel usage. In the summer, there is more ground-level ozone and pollutants from wildfire smoke.
 - **PM2.5 is most defining parameter.** It also the variable with the greatest correlation to AQI.
 - **Number of moderate/worse days has decreased over the years**
-
-
 ## Result figures (`figures/results/`):
 
 | Figure | What it shows |

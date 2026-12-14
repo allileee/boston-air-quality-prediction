@@ -37,8 +37,8 @@ make all       # download data, clean it, build features, run the baseline, trai
 | `make install` | Installs the packages in `requirements.txt` |
 | `make data` | Downloads EPA and weather data, cleans it, and builds `data/processed/dataset.csv` |
 | `make features` | Builds `data/processed/features.csv` |
-| `make baseline` | Scores the persistence baseline (`results/baseline.csv`) |
 | `make plots` | Makes the exploratory figures (`figures/data/`) |
+| `make baseline` | Scores the persistence baseline (`results/baseline.csv`) |
 | `make train` | Trains and evaluates the models (`results/*.csv`, `figures/results/`) |
 
 
@@ -216,12 +216,11 @@ Validation-year (2023) results, which were used to choose settings and models:
 
 - **The improvement over persistence is small, and the test set is limited.** There are only 158 bad days in the test years, so differences of a few hundredths in F1 are within noise.
 - **Class balance changes over time.** The share of bad days is lower in the test years than in earlier years (see `figures/data/bad_days_by_year.png`), so scores are not directly comparable across splits. Models are always compared with the baseline on the same split. The cause of the decline was not investigated.
-- **Unequal comparison with the baseline.** The models use a cutoff tuned on validation, while persistence uses a fixed AQI cutoff of 50. A persistence rule with a tuned cutoff would be a stricter baseline.
 - **Single validation year.** Settings and cutoffs are chosen on 2023 alone, which makes those choices noisy. Cross-validation over several years would be more reliable.
 - **Missing data.** Days with missing readings were dropped, not imputed, to avoid inventing data. Ozone comes from a single monitor, and some of its gaps (notably April-May 2022) remove consecutive days from training.
 - **Weather inputs are observed weather for today,** not forecasts for tomorrow. Adding a weather forecast would be a natural next step.
 - **Rare events.** Events such as wildfire smoke episodes cause spikes that the models are unlikely to predict from today's data.
-- **Possible extensions:** other cities, more pollutants (PM10 defined almost no days here), longer histories, other model families (for example random forests or XGBoost), and predicting a higher threshold such as AQI above 100.
+- **Possible extensions:** other cities, more pollutants, longer histories, other model families, and predicting a higher threshold such as AQI above 100.
 
 ## Repository layout
 

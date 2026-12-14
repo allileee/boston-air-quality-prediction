@@ -1,6 +1,6 @@
 # Predicting Tomorrow's Air Quality in Boston
 
-**Presentation video:**
+**Presentation video:** https://youtu.be/VRRwFh5mdbM 
 
 This project explores if pollutant levels, recent air quality history, weather, and the time of year can predict what tomorrow's AQI will be and if tomorrow's air quality in Boston will be **Moderate or worse** (AQI above 50). A full data science pipeline (data collection, cleaning, feature extraction, visualization, and model training) was performed. Model success a baseline score based on the assumption that tomorrow's conditions will the same as today's.
 
